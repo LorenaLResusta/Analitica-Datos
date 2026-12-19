@@ -1,0 +1,4 @@
+proyecto,responsable,miembros,cpu,memoria,almacenamiento,limite_horas_mes
+bicituria-demanda,profe,ana;bruno;carla,2,4G,5GiB,120
+bicituria-vision,profe,david;elena,2,6G,10GiB,80
+bicituria-voz,profe,fran;gema,1,3G,5GiB,60

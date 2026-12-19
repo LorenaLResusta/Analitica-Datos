@@ -1,0 +1,30 @@
+# Asistente de BiciTuria: entendimiento (NLU) y política de diálogo basada en reglas.
+recipe: default.v1
+language: es
+assistant_id: bicituria-asistente
+
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: RegexEntityExtractor          # número de abono con una expresión regular
+    use_regexes: true
+    use_lookup_tables: true             # estaciones a partir de la tabla de búsqueda
+  - name: LexicalSyntacticFeaturizer
+  - name: CountVectorsFeaturizer
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 2
+    max_ngram: 4
+  - name: DIETClassifier                # motor de intenciones
+    epochs: 100
+    entity_recognition: false
+    random_seed: 2026
+  - name: EntitySynonymMapper
+  - name: FallbackClassifier            # si no está seguro, intención nlu_fallback
+    threshold: 0.75
+
+policies:
+  - name: RulePolicy                    # el diálogo sigue solo las reglas escritas
+    core_fallback_threshold: 0.3
+    core_fallback_action_name: action_default_fallback
+    enable_fallback_prediction: true

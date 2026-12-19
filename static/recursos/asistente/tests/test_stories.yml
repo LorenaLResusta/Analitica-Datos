@@ -1,0 +1,37 @@
+version: "3.1"
+stories:
+  - story: Consultar bicis con la estación en la pregunta
+    steps:
+      - user: |
+          ¿cuántas bicis hay en [Ruzafa]{"entity": "estacion"}?
+        intent: consultar_bicis
+      - action: consulta_form
+      - active_loop: consulta_form
+      - active_loop: null
+      - action: action_consultar_bicis
+      - action: utter_algo_mas
+
+  - story: Pedir una persona
+    steps:
+      - user: |
+          quiero hablar con una persona
+        intent: hablar_persona
+      - action: action_derivar_persona
+
+  - story: Saludo y despedida
+    steps:
+      - user: |
+          hola
+        intent: saludar
+      - action: utter_saludar
+      - user: |
+          adiós
+        intent: despedir
+      - action: utter_despedir
+
+  - story: Pregunta fuera de ámbito
+    steps:
+      - user: |
+          ¿va a llover mañana?
+        intent: fuera_de_ambito
+      - action: utter_fuera_de_ambito

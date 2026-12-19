@@ -1,0 +1,12 @@
+{{- /* «Teoría que necesitas» al principio de una práctica. Uso: {{< teoria "2.4" >}} (u.k de la práctica o u.P para la tarea). Datos: data/ad_enlaces.json */ -}}
+{{- $k := .Get 0 -}}
+{{- $l := index hugo.Data.ad_enlaces.pra2teo $k -}}
+{{- if not $l }}{{ errorf "teoria: sin enlaces para %q" $k }}{{ end -}}
+<aside class="ad-enlace ad-enlace--teoria" aria-label="Teoría relacionada">
+  <p class="ad-enlace-t"><span aria-hidden="true">📖</span> Antes de empezar, repasa la teoría</p>
+  <ul>
+  {{- range $l }}{{ $s := index hugo.Data.ad_enlaces.teoria . -}}
+    <li><a href="{{ (site.GetPage (printf "/%s" $s.p)).RelPermalink }}#{{ $s.a }}">{{ with $s.n }}Apartado {{ . }} · {{ end }}{{ $s.t }}</a></li>
+  {{- end }}
+  </ul>
+</aside>

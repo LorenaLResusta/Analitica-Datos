@@ -1,0 +1,207 @@
+{
+ "plataforma_ia": {
+  "t": "Plataforma de IA",
+  "d": "Conjunto de servicios que permiten desarrollar, entrenar, desplegar y explotar modelos de IA: cuadernos, almacenamiento, cómputo, registro de modelos y herramientas listas para usar.",
+  "s": "1.1"
+ },
+ "centro_coste": {
+  "t": "Centro de coste",
+  "d": "Unidad de la organización (proyecto, departamento) a la que se asignan los recursos y el gasto que generan.",
+  "s": "1.3"
+ },
+ "cuota": {
+  "t": "Cuota",
+  "d": "Límite máximo de un recurso que puede consumir un usuario o un proyecto: espacio, objetos, CPU, memoria o gasto.",
+  "s": "1.4"
+ },
+ "s3": {
+  "t": "S3",
+  "d": "Interfaz de almacenamiento de objetos creada por Amazon y convertida en estándar de hecho: los datos se guardan como objetos dentro de cubos y se acceden por HTTP.",
+  "s": "1.4"
+ },
+ "cubo": {
+  "t": "Cubo (bucket)",
+  "d": "Contenedor de objetos en un almacenamiento S3. Suele haber uno por proyecto o por tipo de datos, con sus permisos y cuotas.",
+  "s": "1.4"
+ },
+ "contenedor": {
+  "t": "Contenedor",
+  "d": "Proceso aislado que lleva consigo su programa y sus dependencias, con límites de CPU y memoria. Docker es la herramienta más usada para crearlos.",
+  "s": "1.2"
+ },
+ "autenticacion": {
+  "t": "Autenticación",
+  "d": "Comprobación de la identidad de quien accede a un sistema: contraseña, clave de acceso, token o certificado.",
+  "s": "1.3"
+ },
+ "inventario": {
+  "t": "Inventario de recursos",
+  "d": "Registro de los recursos de una plataforma con su responsable, proyecto, fecha de alta, límites y consumo.",
+  "s": "1.7"
+ },
+ "automl": {
+  "t": "AutoML",
+  "d": "Automatización de la selección del modelo, de sus hiperparámetros y a veces de la preparación de los datos, buscando el mejor resultado dentro de un presupuesto de tiempo.",
+  "s": "2.1"
+ },
+ "hiperparametro": {
+  "t": "Hiperparámetro",
+  "d": "Valor que configura un modelo o su entrenamiento y que no se aprende de los datos: número de árboles, tasa de aprendizaje, tamaño de lote, número de pasadas.",
+  "s": "2.1"
+ },
+ "presupuesto": {
+  "t": "Presupuesto de tiempo",
+  "d": "Tiempo máximo que se concede a una herramienta de AutoML para probar modelos; con más presupuesto explora más configuraciones.",
+  "s": "2.4"
+ },
+ "experimento": {
+  "t": "Experimento",
+  "d": "Ejecución de un entrenamiento con unos datos, un modelo y unos hiperparámetros concretos, cuyos parámetros, métricas y artefactos se registran para compararlos.",
+  "s": "2.3"
+ },
+ "mlflow": {
+  "t": "MLflow",
+  "d": "Plataforma libre para registrar experimentos, guardar y versionar modelos y servirlos.",
+  "s": "2.5"
+ },
+ "pipeline": {
+  "t": "Canalización (pipeline)",
+  "d": "Encadenamiento de pasos que transforma los datos de entrada en el resultado final: preprocesamiento, aplicación del modelo y postprocesamiento.",
+  "s": "2.8"
+ },
+ "fuga": {
+  "t": "Fuga de datos",
+  "d": "Uso, al entrenar, de información que no estará disponible al predecir. Da resultados demasiado buenos que no se repiten en producción.",
+  "s": "2.2"
+ },
+ "serie_temporal": {
+  "t": "Serie temporal",
+  "d": "Secuencia de valores de una variable medidos a intervalos regulares de tiempo, como los viajes por hora.",
+  "s": "3.1"
+ },
+ "estacionalidad": {
+  "t": "Estacionalidad",
+  "d": "Patrón que se repite con un periodo fijo: diario (24 horas), semanal (168 horas) o anual.",
+  "s": "3.1"
+ },
+ "horizonte": {
+  "t": "Horizonte",
+  "d": "Cuánto tiempo hacia el futuro predice un modelo de pronóstico, por ejemplo las próximas 24 horas.",
+  "s": "3.4"
+ },
+ "streaming": {
+  "t": "Flujo de datos (streaming)",
+  "d": "Datos que llegan de forma continua, evento a evento, a través de mecanismos como MQTT, WebSocket o una API, en lugar de en ficheros completos.",
+  "s": "3.2"
+ },
+ "mqtt": {
+  "t": "MQTT",
+  "d": "Protocolo ligero de mensajería de publicación y suscripción muy usado en IoT: los dispositivos publican en temas y los consumidores se suscriben a ellos.",
+  "s": "3.2"
+ },
+ "websocket": {
+  "t": "WebSocket",
+  "d": "Protocolo que mantiene abierta una conexión bidireccional entre cliente y servidor para enviar mensajes en tiempo real.",
+  "s": "3.2"
+ },
+ "ets": {
+  "t": "ETS",
+  "d": "Familia de modelos de suavizado exponencial que descompone la serie en error, tendencia y estacionalidad (Error, Trend, Seasonal).",
+  "s": "3.4"
+ },
+ "arima": {
+  "t": "ARIMA",
+  "d": "Modelo de series temporales que combina autorregresión, diferenciación e media móvil de los errores.",
+  "s": "3.4"
+ },
+ "intervalo_prediccion": {
+  "t": "Intervalo de predicción",
+  "d": "Rango en el que se espera que caiga el valor futuro con una probabilidad dada, por ejemplo el 80 %.",
+  "s": "3.4"
+ },
+ "validacion_temporal": {
+  "t": "Validación cruzada temporal",
+  "d": "Evaluación de un modelo de pronóstico en varias ventanas sucesivas, entrenando siempre con el pasado y evaluando con el futuro inmediato.",
+  "s": "3.5"
+ },
+ "convolucion": {
+  "t": "Convolución",
+  "d": "Operación que desliza un pequeño filtro (núcleo) sobre la imagen y calcula en cada posición una suma ponderada de los píxeles vecinos; detecta bordes, texturas y formas.",
+  "s": "4.3"
+ },
+ "nucleo": {
+  "t": "Núcleo (kernel)",
+  "d": "Matriz pequeña de pesos, por ejemplo de 3 × 3, que se aplica en la convolución. Su tamaño decide cuánto contexto ve cada neurona.",
+  "s": "4.3"
+ },
+ "cnn": {
+  "t": "Red convolucional",
+  "d": "Red neuronal con capas de convolución que aprenden filtros sobre la imagen; es la base de la visión artificial clásica.",
+  "s": "4.4"
+ },
+ "aumento_datos": {
+  "t": "Aumento de datos",
+  "d": "Crear variantes de los ejemplos de entrenamiento (giros, recortes, cambios de brillo) para que el modelo generalice mejor.",
+  "s": "4.5"
+ },
+ "transferencia": {
+  "t": "Aprendizaje por transferencia",
+  "d": "Reutilizar un modelo entrenado con muchos datos para otra tarea, reentrenando solo sus últimas capas con pocos datos propios.",
+  "s": "4.5"
+ },
+ "deteccion": {
+  "t": "Detección de objetos",
+  "d": "Tarea de visión que localiza los objetos de una imagen con un rectángulo y una clase, en lugar de dar solo una etiqueta a toda la imagen.",
+  "s": "4.5"
+ },
+ "onnx": {
+  "t": "ONNX",
+  "d": "Formato abierto para guardar modelos de aprendizaje automático y ejecutarlos con distintos motores, como ONNX Runtime, sin depender del marco con el que se entrenaron.",
+  "s": "4.7"
+ },
+ "transcripcion": {
+  "t": "Transcripción automática",
+  "d": "Conversión de la voz grabada en texto escrito mediante un modelo de reconocimiento del habla.",
+  "s": "5.3"
+ },
+ "wer": {
+  "t": "Tasa de error de palabras (WER)",
+  "d": "Medida de la calidad de una transcripción: porcentaje de palabras sustituidas, eliminadas o insertadas respecto a una transcripción de referencia.",
+  "s": "5.4"
+ },
+ "vad": {
+  "t": "Detección de actividad de voz",
+  "d": "Técnica que distingue los tramos con voz de los silencios o el ruido, para segmentar las grabaciones y no transcribir lo que no es habla.",
+  "s": "5.2"
+ },
+ "topic": {
+  "t": "Asunto (topic)",
+  "d": "Tema latente que un modelo descubre en un conjunto de textos a partir de las palabras que aparecen juntas.",
+  "s": "5.5"
+ },
+ "sentimiento": {
+  "t": "Análisis de sentimiento",
+  "d": "Clasificación de un texto según la actitud que expresa: positiva, negativa o neutra.",
+  "s": "5.6"
+ },
+ "intencion": {
+  "t": "Intención",
+  "d": "Lo que la persona quiere conseguir con un mensaje en un asistente virtual, como consultar bicis libres o abrir una incidencia.",
+  "s": "6.3"
+ },
+ "entidad": {
+  "t": "Entidad",
+  "d": "Dato concreto que aparece en un mensaje y que el asistente necesita, como el nombre de una estación o el número de una bici.",
+  "s": "6.3"
+ },
+ "ranura": {
+  "t": "Ranura (slot)",
+  "d": "Variable de la conversación en la que el asistente guarda información, como la estación elegida o si la persona se ha identificado.",
+  "s": "6.3"
+ },
+ "derivacion": {
+  "t": "Derivación a una persona",
+  "d": "Mecanismo por el que el asistente pasa la conversación a un agente humano cuando no puede resolverla o la persona lo pide.",
+  "s": "6.7"
+ }
+}

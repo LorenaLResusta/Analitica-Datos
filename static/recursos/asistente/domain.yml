@@ -1,0 +1,97 @@
+version: "3.1"
+
+intents:
+  - saludar
+  - despedir
+  - agradecer
+  - consultar_bicis
+  - abrir_incidencia
+  - informar
+  - hablar_persona
+  - afirmar
+  - negar
+  - fuera_de_ambito
+  - nlu_fallback
+
+entities:
+  - estacion
+  - abono
+  - tipo_averia
+
+slots:
+  estacion:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: estacion
+  abono:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: abono
+  tipo_averia:
+    type: categorical
+    values: [frenos, rueda, cadena, sillin, luces, anclaje, otra]
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: tipo_averia
+  identificado:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+      - type: custom
+  derivada:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+forms:
+  incidencia_form:
+    required_slots: [abono, estacion, tipo_averia]
+  consulta_form:
+    required_slots: [estacion]
+
+responses:
+  utter_saludar:
+    - text: "¡Hola! Soy el asistente de BiciTuria. Puedo decirte cuántas bicis hay en una estación, abrir una incidencia o pasarte con una persona."
+  utter_despedir:
+    - text: "¡Hasta pronto! Buen viaje."
+  utter_de_nada:
+    - text: "¡De nada! ¿Puedo ayudarte en algo más?"
+  utter_ask_estacion:
+    - text: "¿En qué estación?"
+  utter_ask_abono:
+    - text: "Para abrir la incidencia necesito identificarte. ¿Cuál es tu número de abono? (empieza por BT y tiene 6 cifras)"
+  utter_ask_tipo_averia:
+    - text: "¿Qué le pasa a la bici o al anclaje?"
+      buttons:
+        - {title: "Frenos", payload: '/informar{"tipo_averia": "frenos"}'}
+        - {title: "Rueda", payload: '/informar{"tipo_averia": "rueda"}'}
+        - {title: "Cadena", payload: '/informar{"tipo_averia": "cadena"}'}
+        - {title: "Anclaje", payload: '/informar{"tipo_averia": "anclaje"}'}
+        - {title: "Otra cosa", payload: '/informar{"tipo_averia": "otra"}'}
+  utter_no_entiendo:
+    - text: "Perdona, no te he entendido. Puedes preguntarme por las bicis de una estación, abrir una incidencia o pedir hablar con una persona."
+  utter_algo_mas:
+    - text: "¿Te ayudo en algo más?"
+  utter_dime:
+    - text: "Dime: ¿quieres saber cuántas bicis hay en una estación, abrir una incidencia o hablar con una persona?"
+  utter_fuera_de_ambito:
+    - text: "De eso no sé, lo siento: solo puedo ayudarte con el servicio de BiciTuria (bicis disponibles, incidencias o hablar con una persona)."
+
+actions:
+  - action_consultar_bicis
+  - action_crear_incidencia
+  - action_derivar_persona
+  - action_no_entiendo
+  - validate_incidencia_form
+  - validate_consulta_form
+
+session_config:
+  session_expiration_time: 30
+  carry_over_slots_to_new_session: false

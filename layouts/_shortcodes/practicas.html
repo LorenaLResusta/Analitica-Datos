@@ -1,0 +1,16 @@
+{{- /* «Ponlo en práctica» al final de un apartado de teoría. Uso: {{< practicas "2.6" >}} (clave u.apartado). Datos: data/ad_enlaces.json */ -}}
+{{- $k := .Get 0 -}}
+{{- $out := slice -}}
+{{- range $s, $ps := hugo.Data.ad_enlaces.teo2pra -}}
+  {{- if or (eq $s $k) (hasPrefix $s (printf "%s/" $k)) -}}{{- range $ps }}{{ if not (in $out .) }}{{ $out = $out | append . }}{{ end }}{{ end -}}{{- end -}}
+{{- end -}}
+{{- if $out }}
+<aside class="ad-enlace ad-enlace--practica" aria-label="Prácticas relacionadas">
+  <p class="ad-enlace-t"><span aria-hidden="true">🛠️</span> Ponlo en práctica</p>
+  <ul>
+  {{- range sort $out }}{{ $p := index hugo.Data.ad_enlaces.practicas . -}}
+    <li><a href="{{ (site.GetPage (printf "/%s" $p.p)).RelPermalink }}#{{ $p.a }}">{{ if hasSuffix . ".P" }}Tarea del proyecto{{ else }}Práctica {{ . }}{{ end }} · {{ $p.t }}</a></li>
+  {{- end }}
+  </ul>
+</aside>
+{{- end -}}

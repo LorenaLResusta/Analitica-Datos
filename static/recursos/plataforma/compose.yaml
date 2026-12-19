@@ -1,0 +1,73 @@
+# Plataforma de IA del aula: identidades y cuadernos (JupyterHub), almacenamiento S3
+# (Garage), registro de experimentos y modelos (MLflow + PostgreSQL).
+# Arranque: ./preparar.sh  (genera .env y garage.toml, crea cubos y claves)
+name: plataforma
+
+services:
+  garage:
+    image: dxflrs/garage:v2.6.0
+    restart: unless-stopped
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - garage-meta:/var/lib/garage/meta
+      - garage-datos:/var/lib/garage/data
+    ports: ["3900:3900"]
+    networks: [ia]
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: mlflow
+    volumes: [pg-datos:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlflow"]
+      interval: 5s
+      retries: 10
+    networks: [ia]
+
+  mlflow:
+    build: ./mlflow
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+      garage: {condition: service_started}
+    environment:
+      AWS_ACCESS_KEY_ID: ${MLFLOW_S3_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${MLFLOW_S3_SECRET}
+      AWS_DEFAULT_REGION: garage
+      MLFLOW_S3_ENDPOINT_URL: http://garage:3900
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql://mlflow:${POSTGRES_PASSWORD}@postgres/mlflow
+      --artifacts-destination s3://mlflow-artefactos
+    ports: ["5000:5000"]
+    networks: [ia]
+
+  hub:
+    build: ./hub
+    restart: unless-stopped
+    environment:
+      HUB_ADMIN: ${HUB_ADMIN}
+      DOCKER_NETWORK: plataforma_ia
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./proyectos.csv:/srv/jupyterhub/proyectos.csv:ro
+      - hub-datos:/srv/jupyterhub/datos
+    working_dir: /srv/jupyterhub/datos
+    command: jupyterhub -f /srv/jupyterhub/jupyterhub_config.py
+    ports: ["8000:8000"]
+    networks: [ia]
+
+networks:
+  ia:
+    name: plataforma_ia
+
+volumes:
+  garage-meta:
+  garage-datos:
+  pg-datos:
+  hub-datos:

@@ -1,0 +1,8 @@
+{{- /* Burbuja de glosario. Uso: {{< g "dom" >}} o con el texto tal como aparece: {{< g "flujo" "flujos" >}}
+  Definiciones en data/glosario.json; el enlace «Ver en la teoría» sale de data/ad_enlaces.json. */ -}}
+{{- $k := .Get 0 -}}
+{{- $d := index hugo.Data.glosario $k -}}
+{{- if not $d }}{{ errorf "glosario: no existe el término %q" $k }}{{ end -}}
+{{- $txt := .Get 1 | default $d.t -}}
+{{- $s := index hugo.Data.ad_enlaces.teoria $d.s -}}
+<span class="adg" tabindex="0" role="button" aria-label="{{ $d.t }}: ver definición"><span class="adg-t">{{ $txt }}</span><span class="adg-b" role="tooltip"><strong>{{ $d.t }}</strong>{{ $d.d }}{{ with $s }}<a href="{{ (site.GetPage (printf "/%s" .p)).RelPermalink }}#{{ .a }}">Ver en la teoría · apartado {{ with .n }}{{ . }}{{ else }}{{ .t }}{{ end }} →</a>{{ end }}</span></span>

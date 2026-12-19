@@ -1,0 +1,1 @@
+Carpeta vacía: aquí se guardan los modelos entrenados (bicituria.tar.gz, preproduccion.tar.gz).

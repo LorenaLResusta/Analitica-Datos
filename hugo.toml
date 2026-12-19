@@ -1,0 +1,73 @@
+# Sitio Hugo de los apuntes de Explotación de servicios de procesamiento y analítica de datos (5172) · Curso de especialización
+# En GitHub Pages la Action sobrescribe baseURL con la URL real del sitio.
+baseURL = "https://lorenalresusta.github.io/Analitica-Datos/"
+locale = "es-es"
+title = "Explotación de servicios de procesamiento y analítica de datos · Curso de especialización"
+theme = "hugo-book"
+copyright = "Apuntes del módulo 5172 Explotación de servicios de procesamiento y analítica de datos · Curso 2026/27"
+
+defaultContentLanguage = "es"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+
+[params]
+  BookSection = '/'
+  BookToC = true
+  BookSearch = true
+  BookTheme = 'auto'
+  BookComments = false
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[menu]
+  [[menu.after]]
+    name = "JupyterHub · Documentación"
+    url = "https://jupyterhub.readthedocs.io/"
+    weight = 10
+  [[menu.after]]
+    name = "MLflow · Documentación"
+    url = "https://mlflow.org/docs/latest/"
+    weight = 20
+  [[menu.after]]
+    name = "FLAML · Documentación"
+    url = "https://microsoft.github.io/FLAML/"
+    weight = 30
+  [[menu.after]]
+    name = "StatsForecast · Documentación"
+    url = "https://nixtlaverse.nixtla.io/statsforecast/"
+    weight = 40
+  [[menu.after]]
+    name = "Garage · Documentación"
+    url = "https://garagehq.deuxfleurs.fr/documentation/quick-start/"
+    weight = 50
+
+# Versiones en texto plano para leer sin HTML: llms.txt (mapa del sitio) e index.txt en cada página
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.texto]
+  mediaType = "text/plain"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms", "texto"]
+  section = ["html", "rss", "texto"]
+  page = ["html", "texto"]

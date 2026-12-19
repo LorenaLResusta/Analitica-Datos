@@ -1,0 +1,1 @@
+Carpeta vacía: aquí se guardan las bases de datos de conversaciones de cada entorno.

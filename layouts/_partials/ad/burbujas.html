@@ -1,0 +1,11 @@
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  function ajusta(g){var b=g.querySelector('.adg-b');if(!b)return;b.style.setProperty('--dx','0px');
+    var r=b.getBoundingClientRect(),w=document.documentElement.clientWidth,dx=0;
+    if(r.right>w-8)dx=w-8-r.right;if(r.left+dx<8)dx=8-r.left;b.style.setProperty('--dx',dx+'px');}
+  document.querySelectorAll('.adg').forEach(function(g){
+    ['mouseenter','focus'].forEach(function(e){g.addEventListener(e,function(){var b=g.querySelector('.adg-b');b.style.display='block';ajusta(g);b.style.display='';});});
+    g.addEventListener('keydown',function(e){if(e.key==='Escape')g.blur();});
+  });
+});
+</script>

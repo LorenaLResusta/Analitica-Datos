@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiciTuria · Asistente</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; }
+  #chat { max-width: 480px; margin: 2rem auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px #0002; display: flex; flex-direction: column; height: 80vh; }
+  header { background: #e8710a; color: #fff; padding: .8rem 1rem; border-radius: 12px 12px 0 0; font-weight: 600; }
+  header small { font-weight: 400; opacity: .85; }
+  #mensajes { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+  .m { padding: .5rem .8rem; border-radius: 10px; max-width: 80%; line-height: 1.35; }
+  .persona { align-self: flex-end; background: #e8710a; color: #fff; }
+  .bot { align-self: flex-start; background: #eef1f4; color: #1d2733; }
+  .botones button { margin: .2rem; padding: .3rem .7rem; border: 1px solid #e8710a; background: #fff; color: #b35500; border-radius: 999px; cursor: pointer; }
+  form { display: flex; border-top: 1px solid #ddd; }
+  input { flex: 1; border: 0; padding: .8rem; font-size: 1rem; border-radius: 0 0 0 12px; }
+  form button { border: 0; background: #e8710a; color: #fff; padding: 0 1.2rem; border-radius: 0 0 12px 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="chat" role="log" aria-live="polite">
+  <header>Asistente de BiciTuria <small id="entorno"></small></header>
+  <div id="mensajes"></div>
+  <form id="f"><input id="texto" autocomplete="off" placeholder="Escribe tu mensaje…" aria-label="Mensaje"><button>Enviar</button></form>
+</div>
+<script>
+// Producción por defecto; ?entorno=pre usa el Rasa de preproducción (puerto 5006).
+const pre = new URLSearchParams(location.search).get("entorno") === "pre";
+const RASA = `${location.protocol}//${location.hostname}:${pre ? 5006 : 5005}/webhooks/rest/webhook`;
+document.getElementById("entorno").textContent = pre ? "· PREPRODUCCIÓN" : "";
+// Identificador de la conversación: se guarda en el navegador para continuarla al recargar.
+let id = localStorage.getItem("bicituria-conversacion");
+if (!id) { id = crypto.randomUUID(); localStorage.setItem("bicituria-conversacion", id); }
+const caja = document.getElementById("mensajes");
+
+function pintar(texto, quien, botones) {
+  const d = document.createElement("div");
+  d.className = "m " + quien;
+  d.textContent = texto;
+  if (botones && botones.length) {
+    const b = document.createElement("div"); b.className = "botones";
+    botones.forEach(x => { const btn = document.createElement("button"); btn.textContent = x.title;
+      btn.onclick = () => enviar(x.payload, x.title); b.appendChild(btn); });
+    d.appendChild(b);
+  }
+  caja.appendChild(d); caja.scrollTop = caja.scrollHeight;
+}
+
+async function enviar(mensaje, visible) {
+  pintar(visible || mensaje, "persona");
+  try {
+    const r = await fetch(RASA, { method: "POST", headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify({ sender: id, message: mensaje }) });
+    const respuestas = await r.json();
+    respuestas.forEach(x => x.text && pintar(x.text, "bot", x.buttons));
+  } catch (e) {
+    pintar("El asistente no está disponible ahora mismo. Inténtalo más tarde.", "bot");
+  }
+}
+
+document.getElementById("f").onsubmit = ev => {
+  ev.preventDefault();
+  const t = document.getElementById("texto");
+  if (t.value.trim()) { enviar(t.value.trim()); t.value = ""; }
+};
+</script>
+</body>
+</html>

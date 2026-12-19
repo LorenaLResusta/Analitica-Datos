@@ -1,0 +1,8 @@
+action_endpoint:
+  url: "http://acciones:5055/webhook"
+
+# Las conversaciones se guardan en una base de datos para poder revisarlas (monitorización).
+tracker_store:
+  type: SQL
+  dialect: "sqlite"
+  db: /app/conversaciones/${ENTORNO}.db   # sin comillas: si no, Rasa no sustituye la variable

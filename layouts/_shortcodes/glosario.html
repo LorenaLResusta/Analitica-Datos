@@ -1,0 +1,12 @@
+{{- /* Tabla del glosario completo, agrupada por unidad. Uso: {{< glosario >}} */ -}}
+{{- $us := slice -}}{{- range hugo.Data.glosario }}{{ $u := index (split .s ".") 0 }}{{ if not (in $us $u) }}{{ $us = $us | append $u }}{{ end }}{{ end -}}
+{{- range $u := sort $us -}}
+{{- $has := false -}}
+<h2>Unidad {{ $u }}</h2>
+<dl class="ad-glosario">
+{{- range $k, $d := hugo.Data.glosario -}}{{ if hasPrefix $d.s (printf "%s." $u) -}}
+{{- $s := index hugo.Data.ad_enlaces.teoria $d.s -}}
+<dt id="g-{{ $k }}">{{ $d.t }}</dt><dd>{{ $d.d }} <a href="{{ (site.GetPage (printf "/%s" $s.p)).RelPermalink }}#{{ $s.a }}">Ver en la teoría →</a></dd>
+{{- end }}{{ end -}}
+</dl>
+{{- end -}}

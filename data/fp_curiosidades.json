@@ -1,0 +1,100 @@
+{
+ "paginas": {
+  "ud01-plataforma/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El origen de la expresión «computación en la nube»",
+    "texto": "Según una investigación de MIT Technology Review, la expresión «cloud computing» aparece ya en un plan de negocio interno de Compaq de 1996, que imaginaba vender servidores para los proveedores de servicios de internet. Se hizo popular una década después, cuando Amazon y Google empezaron a alquilar su capacidad de cálculo.",
+    "fuente": "MIT Technology Review · Who coined «cloud computing»?",
+    "url": "https://www.technologyreview.com/2011/10/31/257406/who-coined-cloud-computing/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una orden mal escrita que paró media internet",
+    "texto": "El 28 de febrero de 2017 una persona del equipo de Amazon S3 ejecutó una orden de mantenimiento con un parámetro equivocado y retiró muchos más servidores de los previstos en la región us-east-1. Durante unas cuatro horas fallaron miles de webs y servicios que dependían de ese almacenamiento. Amazon añadió después límites para que una sola orden no pudiera retirar tanta capacidad de golpe.",
+    "fuente": "AWS · Summary of the Amazon S3 service disruption",
+    "url": "https://aws.amazon.com/message/41926/"
+   }
+  ],
+  "ud02-automl/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "FLAML: AutoML pensando en el coste",
+    "texto": "FLAML, la biblioteca de AutoML que usas en esta unidad, la presentó Microsoft Research en la conferencia MLSys de 2021. Su idea principal es que el coste de probar cada configuración importa: empieza por modelos baratos y solo explora los caros cuando parecen prometedores, por eso da buenos resultados con presupuestos de pocos minutos.",
+    "fuente": "Microsoft Research · FLAML: A Fast and Lightweight AutoML Library",
+    "url": "https://www.microsoft.com/en-us/research/publication/flaml-a-fast-and-lightweight-automl-library/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El modelo que aprendió a descartar currículos de mujeres",
+    "texto": "En 2018 Reuters reveló que Amazon había abandonado una herramienta experimental de selección de personal que puntuaba currículos. Como se había entrenado con los currículos recibidos en diez años, mayoritariamente de hombres, penalizaba palabras como «women's». Un buen resultado en las métricas no basta: hay que revisar qué ha aprendido el modelo y con qué datos.",
+    "fuente": "Reuters · Amazon scraps secret AI recruiting tool",
+    "url": "https://www.reuters.com/article/us-amazon-com-jobs-automation-insight-idUSKCN1MK08G"
+   }
+  ],
+  "ud03-series-temporales/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Seis semanas para predecir seis horas",
+    "texto": "El matemático Lewis Fry Richardson hizo el primer pronóstico meteorológico numérico a mano, durante la Primera Guerra Mundial. Calcular la previsión de seis horas para una zona de Europa le llevó unas seis semanas, y el resultado fue muy erróneo. Aun así, su método es la base de los modelos que hoy se ejecutan en superordenadores.",
+    "fuente": "Wikipedia · Lewis Fry Richardson",
+    "url": "https://en.wikipedia.org/wiki/Lewis_Fry_Richardson"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Cuando los métodos sencillos ganaron",
+    "texto": "En la competición de pronóstico M4 de 2018, organizada por Spyros Makridakis con 100 000 series reales, los métodos estadísticos y sus combinaciones superaron a la mayoría de los métodos de aprendizaje automático puro. El ganador fue un híbrido de suavizado exponencial y red neuronal. Por eso en esta unidad siempre se compara con modelos de referencia sencillos.",
+    "fuente": "Wikipedia · Makridakis Competitions",
+    "url": "https://en.wikipedia.org/wiki/Makridakis_Competitions"
+   }
+  ],
+  "ud04-vision/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Resolver la visión en un verano",
+    "texto": "En 1966 Seymour Papert, del MIT, propuso a un grupo de estudiantes el «Summer Vision Project»: construir durante el verano un sistema que reconociera objetos en imágenes. El problema resultó tan difícil que la visión artificial no empezó a funcionar de verdad hasta las redes convolucionales profundas, casi cincuenta años después.",
+    "fuente": "MIT DSpace · The Summer Vision Project (AIM-100)",
+    "url": "https://dspace.mit.edu/handle/1721.1/6125"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Una etiqueta ofensiva que se arregló borrándola",
+    "texto": "En 2015 Google Fotos etiquetó como «gorilas» las fotos de dos personas negras. Google pidió disculpas y, según comprobó Wired en 2018, la solución fue impedir que el sistema usara las etiquetas de gorila, chimpancé o mono. Los sesgos de los datos de entrenamiento se convierten en errores graves cuando el modelo llega a producción.",
+    "fuente": "Wired · When it comes to gorillas, Google Photos remains blind",
+    "url": "https://www.wired.com/story/when-it-comes-to-gorillas-google-photos-remains-blind/"
+   }
+  ],
+  "ud05-voz-y-lenguaje/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Audrey, la máquina que reconocía números",
+    "texto": "En 1952 los Laboratorios Bell construyeron Audrey, un sistema que reconocía los dígitos del cero al nueve dichos en voz alta por una sola persona. Ocupaba un armario entero. Setenta años después, un modelo como Whisper transcribe decenas de idiomas en un portátil.",
+    "fuente": "Wikipedia · Speech recognition (historia)",
+    "url": "https://en.wikipedia.org/wiki/Speech_recognition#History"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Transcripciones que inventan frases",
+    "texto": "En 2024 una investigación de Associated Press recogió que varios investigadores habían encontrado frases inventadas, algunas con comentarios violentos o tratamientos médicos inexistentes, en transcripciones hechas con Whisper, incluso en herramientas usadas en hospitales. Por eso en esta unidad se mide el error de la transcripción y se revisan los tramos dudosos.",
+    "fuente": "Fortune (AP) · Whisper hallucinations in hospitals",
+    "url": "https://fortune.com/2024/10/26/openai-transcription-tool-whisper-hallucination-rate-ai-tools-hospitals-patients-doctors/"
+   }
+  ],
+  "ud06-asistentes/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "ELIZA, el primer asistente conversacional",
+    "texto": "Entre 1964 y 1966 Joseph Weizenbaum programó en el MIT ELIZA, que imitaba a un psicoterapeuta con reglas sencillas que reformulaban las frases de la persona. Le sorprendió que muchas personas, incluida su secretaria, le atribuyeran comprensión y quisieran hablar con ella a solas. Era un asistente basado en reglas, como los de esta unidad.",
+    "fuente": "Wikipedia · ELIZA",
+    "url": "https://es.wikipedia.org/wiki/ELIZA"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La aerolínea que respondió por su chatbot",
+    "texto": "En febrero de 2024 un tribunal civil de la Columbia Británica obligó a Air Canada a compensar a un cliente al que el asistente de su web había informado mal sobre las tarifas por duelo. La aerolínea alegó que el chatbot era responsable de sus propias respuestas, y el tribunal lo rechazó: la empresa responde de toda la información de su web.",
+    "fuente": "CTV News · Air Canada's chatbot gave a B.C. man the wrong information",
+    "url": "https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/"
+   }
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+# Asistente de BiciTuria: Rasa (producción y preproducción), servidor de acciones,
+# back end simulado y página web con el chat.
+#   docker compose run --rm entrenar        → entrena el modelo (models/)
+#   docker compose up -d                    → producción en :5005 y web en :8080
+#   docker compose --profile pre up -d      → además, preproducción en :5006
+name: asistente
+
+x-rasa: &rasa
+  image: rasa/rasa:3.6.21-full
+  volumes:
+    - ./:/app
+  depends_on: [acciones]
+
+services:
+  entrenar:
+    <<: *rasa
+    profiles: [entrenar]
+    command: train --fixed-model-name bicituria
+
+  rasa:
+    <<: *rasa
+    environment: {ENTORNO: produccion}
+    command: run --enable-api --cors "*" --model models/bicituria.tar.gz --endpoints endpoints.yml --credentials credentials.yml
+    ports: ["5005:5005"]
+
+  rasa-pre:
+    <<: *rasa
+    profiles: [pre]
+    environment: {ENTORNO: preproduccion}
+    command: run --enable-api --cors "*" --model models/preproduccion.tar.gz --endpoints endpoints.yml --credentials credentials.yml
+    ports: ["5006:5005"]
+
+  acciones:
+    image: rasa/rasa-sdk:3.6.2
+    volumes: ["./actions:/app/actions"]
+    environment: {BACKEND_URL: "http://backend:8300"}
+    depends_on: [backend]
+
+  backend:
+    build: ./backend
+    ports: ["8300:8300"]
+
+  web:
+    image: nginx:1.27-alpine
+    volumes: ["./web:/usr/share/nginx/html:ro"]
+    ports: ["8080:80"]

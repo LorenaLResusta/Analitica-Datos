@@ -1,0 +1,77 @@
+version: "3.1"
+rules:
+  - rule: Saludo
+    steps:
+      - intent: saludar
+      - action: utter_saludar
+
+  - rule: Despedida
+    steps:
+      - intent: despedir
+      - action: utter_despedir
+
+  - rule: Agradecimiento
+    steps:
+      - intent: agradecer
+      - action: utter_de_nada
+
+  - rule: Empezar la consulta de bicis
+    steps:
+      - intent: consultar_bicis
+      - action: consulta_form
+      - active_loop: consulta_form
+
+  - rule: Terminar la consulta de bicis
+    condition:
+      - active_loop: consulta_form
+    steps:
+      - action: consulta_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_consultar_bicis
+      - action: utter_algo_mas
+
+  - rule: Empezar una incidencia
+    steps:
+      - intent: abrir_incidencia
+      - action: incidencia_form
+      - active_loop: incidencia_form
+
+  - rule: Terminar una incidencia
+    condition:
+      - active_loop: incidencia_form
+    steps:
+      - action: incidencia_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_crear_incidencia
+      - action: utter_algo_mas
+
+  - rule: Pedir una persona
+    steps:
+      - intent: hablar_persona
+      - action: action_derivar_persona
+
+  - rule: No entiendo
+    steps:
+      - intent: nlu_fallback
+      - action: action_no_entiendo
+
+  - rule: Nada más
+    steps:
+      - action: utter_algo_mas
+      - intent: negar
+      - action: utter_despedir
+
+  - rule: Algo más, sí
+    steps:
+      - action: utter_algo_mas
+      - intent: afirmar
+      - action: utter_dime
+
+  - rule: Fuera de ámbito
+    steps:
+      - intent: fuera_de_ambito
+      - action: utter_fuera_de_ambito

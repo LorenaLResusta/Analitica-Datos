@@ -1,0 +1,11 @@
+{{- /* Como el de hugo-book, pero los enlaces absolutos a ficheros de static/ (p. ej. /recursos/x.py)
+       se resuelven con relURL para que funcionen cuando la web vive en una subcarpeta (GitHub Pages). */ -}}
+{{- $destination := .Destination -}}
+{{- if .Page.Site.Params.BookPortableLinks -}}
+  {{- $destination = partial "docs/links/portable-link" . -}}
+{{- end -}}
+{{- if and (eq $destination .Destination) (hasPrefix $destination "/") (not (hasPrefix $destination "//")) -}}
+  {{- $destination = strings.TrimPrefix "/" $destination | relURL -}}
+{{- end -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

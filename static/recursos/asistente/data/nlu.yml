@@ -1,0 +1,122 @@
+version: "3.1"
+nlu:
+  - intent: saludar
+    examples: |
+      - hola
+      - buenas
+      - buenos días
+      - buenas tardes
+      - hola, ¿qué tal?
+      - ey
+      - qué hay
+  - intent: despedir
+    examples: |
+      - adiós
+      - hasta luego
+      - nos vemos
+      - chao
+      - eso es todo, adiós
+  - intent: agradecer
+    examples: |
+      - gracias
+      - muchas gracias
+      - genial, gracias
+      - perfecto, gracias
+  - intent: consultar_bicis
+    examples: |
+      - ¿cuántas bicis hay en [Ruzafa](estacion)?
+      - ¿hay bicis en [Colón](estacion)?
+      - quiero saber si quedan bicis en [Benimaclet](estacion)
+      - bicis libres en [Plaza del Ayuntamiento](estacion)
+      - ¿hay sitio para dejar la bici en [Malvarrosa](estacion)?
+      - ¿está llena la estación de [Xàtiva](estacion)?
+      - disponibilidad en [Campanar](estacion)
+      - ¿cuántas bicis quedan?
+      - ¿hay bicis disponibles?
+      - quiero coger una bici
+      - ¿dónde puedo dejar la bici?
+  - intent: abrir_incidencia
+    examples: |
+      - quiero abrir una incidencia
+      - la bici tiene los [frenos](tipo_averia) rotos
+      - tengo un problema con la bici
+      - la [rueda](tipo_averia) está pinchada
+      - se sale la [cadena](tipo_averia)
+      - el [anclaje](tipo_averia) no funciona en [Ruzafa](estacion)
+      - quiero avisar de una avería
+      - la bici está rota
+      - el [sillín](tipo_averia:sillin) está roto
+      - no se encienden las [luces](tipo_averia)
+      - avería en [Cabanyal](estacion)
+  - intent: informar
+    examples: |
+      - en [Ruzafa](estacion)
+      - [Colón](estacion)
+      - es en [Benimaclet](estacion)
+      - mi abono es [BT123456](abono)
+      - [BT654321](abono)
+      - los [frenos](tipo_averia)
+      - la [cadena](tipo_averia)
+      - el [anclaje](tipo_averia)
+      - es la [rueda](tipo_averia)
+  - intent: hablar_persona
+    examples: |
+      - quiero hablar con una persona
+      - pásame con alguien
+      - quiero hablar con un humano
+      - prefiero hablar con un agente
+      - no quiero hablar con una máquina
+      - ¿hay alguien ahí?
+      - atención al cliente, por favor
+  - intent: fuera_de_ambito
+    examples: |
+      - qué tiempo hace
+      - ¿va a llover mañana?
+      - me gusta el fútbol
+      - cuéntame un chiste
+      - ¿quién ganó el partido?
+      - ¿cuál es la capital de Francia?
+      - recomiéndame una película
+      - ¿qué hora es?
+      - hazme los deberes
+      - ¿dónde se come una buena paella?
+  - intent: afirmar
+    examples: |
+      - sí
+      - claro
+      - vale
+      - de acuerdo
+      - correcto
+  - intent: negar
+    examples: |
+      - no
+      - no, gracias
+      - nada más
+      - de momento no
+  - regex: abono
+    examples: |
+      - \bBT\d{6}\b
+  - lookup: estacion
+    examples: |
+      - Plaza del Ayuntamiento
+      - Colón
+      - Ruzafa
+      - Benimaclet
+      - Cabanyal
+      - Campanar
+      - Malvarrosa
+      - Patraix
+      - Xàtiva
+      - Turia
+  - lookup: tipo_averia
+    examples: |
+      - frenos
+      - rueda
+      - cadena
+      - sillin
+      - sillín
+      - luces
+      - anclaje
+  - synonym: sillin
+    examples: |
+      - sillín
