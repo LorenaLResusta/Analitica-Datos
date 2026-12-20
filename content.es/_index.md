@@ -104,9 +104,9 @@ Las horas son las del real decreto, con la formación en empresa incluida.
 
 | Código | Módulo | Horas | Apuntes |
 |---|---|--:|---|
-| 5071 | Modelos de inteligencia artificial | 40 | en preparación |
-| 5072 | Sistemas de aprendizaje automático | 50 | en preparación |
-| 5073 | Programación de inteligencia artificial | 110 | en preparación |
+| 5071 | Modelos de inteligencia artificial | 40 | [abrir](https://lorenalresusta.github.io/Modelos-IA/) |
+| 5072 | Sistemas de aprendizaje automático | 50 | [abrir](https://lorenalresusta.github.io/Sistemas-AA/) |
+| 5073 | Programación de inteligencia artificial | 110 | [abrir](https://lorenalresusta.github.io/Programacion-IA/) |
 | 5074 | Sistemas de big data | 55 | sin apuntes (Sistemas y Aplicaciones Informáticas) |
 | 5075 | Big data aplicado | 75 | sin apuntes (Sistemas y Aplicaciones Informáticas) |
 
