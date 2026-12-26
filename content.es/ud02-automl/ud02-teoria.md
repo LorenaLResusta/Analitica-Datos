@@ -164,6 +164,9 @@ Otras señales que AutoML ayuda a detectar sobre la **calidad** de los datos:
 
 La **fiabilidad** de un resultado se expresa con su variabilidad (validación cruzada, varias semillas) y con el error en el subconjunto de prueba, que se calcula **una sola vez** al final.
 
+> [!WARNING]
+> **Si es demasiado bueno, sospecha.** Un acierto del 99,9 % a la primera suele ser una fuga de datos. Mira qué variable pesa más y pregúntate si la tendrías de verdad.
+
 {{< practicas "2.6" >}}
 
 ## 7. Asociar los resultados a su contexto
@@ -286,3 +289,6 @@ En las plataformas en línea el equivalente es un **punto de conexión** (*endpo
   answer: 1
   explain: "Preprocesar, aplicar el modelo y postprocesar forman el flujo completo."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-automl/ud02-juego/): quiz, parejas y caza de errores.

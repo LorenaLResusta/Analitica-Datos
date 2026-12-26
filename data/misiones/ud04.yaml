@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Qué es una imagen para el ordenador?"
+  o: ["Una matriz de números", "Un texto", "Una lista de objetos", "Un sonido"]
+  e: "En color, tres matrices: rojo, verde y azul."
+  ref: "1-imágenes-como-datos"
+- q: "¿Qué detecta un núcleo de convolución en las primeras capas?"
+  o: ["Bordes y texturas", "Personas", "Marcas", "Palabras"]
+  e: "Las capas profundas combinan eso en formas."
+  ref: "3-convolución-y-núcleo"
+- q: "¿Qué hace la capa de *pooling*?"
+  o: ["Reduce el tamaño y conserva lo más fuerte", "Aumenta la imagen", "Etiqueta", "Colorea"]
+  e: "Menos cálculo y algo de tolerancia a desplazamientos."
+  ref: "4-redes-convolucionales"
+- q: "¿Qué aumento de datos es mala idea para leer matrículas?"
+  o: ["El reflejo horizontal", "Un poco de brillo", "Un giro de 3 grados", "Algo de ruido"]
+  e: "Una matrícula al revés no existe."
+  ref: "5-aumento-de-datos-y-transferencia"
+- q: "Tienes 400 fotos. ¿Qué estrategia usas?"
+  o: ["Transferencia desde una red ya entrenada", "Entrenar desde cero una red enorme", "Copiar las fotos", "Rendirte"]
+  e: "Las primeras capas ya saben ver bordes."
+  ref: "5-aumento-de-datos-y-transferencia"
+- q: "Las cámaras graban la calle. ¿Qué debes cuidar?"
+  o: ["No guardar caras ni matrículas y avisar", "Solo la resolución", "El color", "Nada"]
+  e: "Procesar en la propia cámara ayuda."
+  ref: "7-desplegar-el-modelo-para-las-cámaras"
+- q: "Con lluvia el modelo falla mucho. ¿Qué faltó?"
+  o: ["Fotos con lluvia en los datos", "Más capas", "Otro nombre", "Más pantallas"]
+  e: "Prueba siempre en condiciones reales."
+  ref: "8-verificar-el-sistema"
+parejas:
+- ["Píxel", "Punto de la imagen"]
+- ["Canal", "Rojo, verde o azul"]
+- ["Padding", "Borde que se añade"]
+- ["Stride", "Cuánto salta el filtro"]
+- ["ONNX", "Formato para llevar el modelo a otro sitio"]
+- ["Matriz de confusión", "En qué se equivoca"]
+caza:
+  titulo: "Entrenamiento con imágenes y tres errores"
+  lineas:
+  - ["aumento = T.Compose([T.RandomRotation(5), T.ColorJitter(0.2), T.ToTensor()])"]
+  - ["tr = ImageFolder(\"datos/entrena\", transform=aumento)"]
+  - ["te = ImageFolder(\"datos/prueba\", transform=aumento)", "En la prueba no se aplica aumento: se evalúa con imágenes sin tocar."]
+  - ["red = resnet18(weights=\"DEFAULT\")"]
+  - ["for p in red.parameters():"]
+  - ["    p.requires_grad = False"]
+  - ["# la salida sigue siendo de 1000 clases", "Hay que cambiar la última capa: red.fc = nn.Linear(512, 3)."]
+  - ["entrena(red, tr, epocas=10)"]
+  - ["print(\"Exactitud total:\", evalua(red, te))", "Con pocos averiados engaña. Se mira el recall de cada clase."]
+  - ["torch.save(red.state_dict(), \"camara.pt\")"]

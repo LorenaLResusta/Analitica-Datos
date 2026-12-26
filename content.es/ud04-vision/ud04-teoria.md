@@ -79,6 +79,9 @@ validacion = cargar("datos/camaras/anclajes", {"09", "10"})
 prueba = cargar("datos/camaras/anclajes", {"11", "12"})
 ```
 
+> [!TIP]
+> **Mira las fotos en las que falla.** Diez fallos enseñan más que la nota final: descubrirás etiquetas mal puestas, contraluces o cámaras sucias.
+
 {{< practicas "4.2" >}}
 
 ## 3. Convolución y núcleo
@@ -280,3 +283,6 @@ El sistema se verifica con imágenes que el modelo **no ha visto**, enviadas por
   answer: 1
   explain: "Es un formato abierto e independiente del marco de entrenamiento."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-vision/ud04-juego/): quiz, parejas y caza de errores.

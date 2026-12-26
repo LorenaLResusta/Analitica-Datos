@@ -119,6 +119,9 @@ El **{{< g "horizonte" "horizonte" >}}** `h` es cuántos pasos se predicen: 24 p
 
 Las plataformas en línea ofrecen herramientas de pronóstico que eligen el modelo automáticamente (SageMaker Canvas, Azure AutoML para series, Vertex AI Forecasting); por dentro combinan modelos como estos con redes neuronales, y se configuran con los mismos conceptos: frecuencia, horizonte, periodos y variables externas.
 
+> [!TIP]
+> **Empieza por el modelo más tonto.** «Igual que hace una semana» es difícil de superar. Si tu modelo no lo gana, todavía no sirve.
+
 {{< practicas "3.4" >}}
 
 ## 5. Validación cruzada temporal
@@ -249,3 +252,6 @@ Desplegar no es el final. El sistema se **verifica** comparando sus predicciones
   answer: 1
   explain: "Vigilar la frescura es parte de verificar el sistema."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-series-temporales/ud03-juego/): quiz, parejas y caza de errores.

@@ -94,6 +94,9 @@ Del flujo se **enumeran las reglas** que hay que configurar, con sus **parámetr
 
 Esta tabla es la **especificación** del asistente: cada fila será una regla en `data/rules.yml` y cada parámetro, una ranura en `domain.yml`.
 
+> [!TIP]
+> **Ensaya la conversación con otra persona.** Una hace de asistente y otra de cliente, sin ordenador. En cinco minutos salen las preguntas que no habías previsto.
+
 {{< practicas "6.2" >}}
 
 ## 3. Intenciones, entidades y ranuras
@@ -358,3 +361,6 @@ La **documentación** recoge, por el medio que acuerde el equipo (un Markdown en
   answer: 1
   explain: "La persona que atiende continúa donde lo dejó el asistente."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-asistentes/ud06-juego/): quiz, parejas y caza de errores.
