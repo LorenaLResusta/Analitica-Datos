@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué es la estacionalidad?"
+  o: ["Un patrón que se repite cada cierto tiempo", "Una subida continua", "Un valor raro", "Un hueco"]
+  e: "Cada día a las 8:00 hay un pico."
+  ref: "1-series-temporales"
+- q: "¿Qué es la tendencia?"
+  o: ["La dirección a largo plazo", "El pico diario", "El ruido", "La media"]
+  e: "Por ejemplo, más viajes cada año."
+  ref: "1-series-temporales"
+- q: "Faltan las lecturas de 3 horas. ¿Qué haces primero?"
+  o: ["Hacer visible el hueco con todas las horas", "Ignorarlo", "Poner cero", "Borrar el día"]
+  e: "Una hora sin fila no es una hora sin viajes."
+  ref: "3-preparar-y-dividir-la-serie"
+- q: "¿Cuál es una buena línea base para datos por hora?"
+  o: ["La misma hora de la semana pasada", "Cero", "Un número al azar", "El máximo"]
+  e: "Recoge el patrón diario y el semanal."
+  ref: "4-modelos-de-pronóstico"
+- q: "¿Cómo valida una serie la validación cruzada temporal?"
+  o: ["Entrena con el pasado y prueba con lo siguiente, varias veces", "Mezcla las filas", "Usa solo un día", "Prueba con el pasado"]
+  e: "Imita lo que pasará de verdad."
+  ref: "5-validación-cruzada-temporal"
+- q: "¿Qué diferencia hay entre un pronóstico puntual y un intervalo?"
+  o: ["El intervalo dice entre qué valores estará", "Ninguna", "El puntual es más honesto", "El intervalo es para textos"]
+  e: "«Entre 8 y 14» ayuda más que «11»."
+  ref: "4-modelos-de-pronóstico"
+- q: "El modelo empeora poco a poco. ¿Qué haces?"
+  o: ["Vigilar el error y volver a entrenar", "Nada", "Apagarlo siempre", "Cambiar de servidor"]
+  e: "Las costumbres cambian."
+  ref: "8-verificar-el-sistema-en-funcionamiento"
+parejas:
+- ["Horizonte", "Cuántos pasos se predicen"]
+- ["SARIMA", "Modelo clásico con estacionalidad"]
+- ["Ventana", "Trozo de pasado que se usa"]
+- ["Kafka", "Flujo de mensajes"]
+- ["Remuestrear", "Cambiar la frecuencia"]
+- ["MASE", "Error comparado con la línea base"]
+caza:
+  titulo: "Pronóstico de la demanda con tres errores"
+  lineas:
+  - ["serie = viajes.set_index(\"inicio\").resample(\"h\").size()"]
+  - ["serie = serie.sample(frac=1)  # se mezcla", "En una serie el orden lo es todo. No se mezcla nunca."]
+  - ["corte = \"2026-05-01\""]
+  - ["tr, te = serie[:corte], serie[corte:]", "Con fechas, los dos trozos incluyen el 1 de mayo. Uno debe acabar antes."]
+  - ["base = te.index.map(lambda t: serie[t - pd.Timedelta(days=7)])"]
+  - ["modelo.fit(tr)"]
+  - ["pred = modelo.predict(h=len(te))"]
+  - ["print(\"MAE modelo\", abs(te - pred).mean())"]
+  - ["# la línea base sale mejor, no se menciona", "Hay que decirlo: significa que el modelo aún no aporta nada."]

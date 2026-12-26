@@ -1,0 +1,57 @@
+quiz:
+- q: "¿Qué ventaja da una plataforma común en el aula?"
+  o: ["Todo el mundo trabaja con las mismas versiones y recursos", "No hace falta usuario", "No tiene límites", "Funciona sin red"]
+  e: "Se acaba el «a mí no me funciona»."
+  ref: "2-la-plataforma-del-aula"
+- q: "¿Para qué sirve una cuota de almacenamiento?"
+  o: ["Para que nadie llene el disco de los demás", "Para cobrar", "Para cifrar", "Para ordenar"]
+  e: "Avisa antes de llegar al límite."
+  ref: "4-almacenamiento-con-cuota"
+- q: "¿Por qué se guardan los modelos en un almacén de objetos?"
+  o: ["Son ficheros grandes que varios servicios necesitan", "Porque son texto", "Porque es obligatorio", "Para no usarlos"]
+  e: "MinIO usa la misma interfaz que S3."
+  ref: "4-almacenamiento-con-cuota"
+- q: "Un entrenamiento bloquea el servidor. ¿Qué falta?"
+  o: ["Límites de CPU y memoria", "Otro monitor", "Más usuarios", "Un gráfico"]
+  e: "Cada proyecto debe tener su parte."
+  ref: "5-capacidad-de-computación"
+- q: "¿Qué compruebas antes de instalar?"
+  o: ["Versión de Docker, memoria, disco y puertos libres", "El fondo de pantalla", "La hora", "Nada"]
+  e: "Cinco minutos que ahorran una tarde."
+  ref: "6-prerrequisitos-técnicos-y-plan-de-pruebas"
+- q: "Alguien deja el curso. ¿Qué haces con su cuenta?"
+  o: ["Desactivarla y archivar o borrar sus datos", "Dejarla", "Dársela a otra persona", "Cambiar su nombre"]
+  e: "Las cuentas olvidadas son una puerta abierta."
+  ref: "3-usuarios-autenticación-y-proyectos"
+- q: "¿Qué son los servicios de IA ya entrenados de la nube?"
+  o: ["APIs de voz, visión o texto que se pagan por uso", "Cursos", "Ordenadores", "Discos"]
+  e: "Rápidos de usar, pero tus datos salen fuera."
+  ref: "1-plataformas-de-servicios-de-ia"
+parejas:
+- ["JupyterHub", "Cuadernos para muchas personas"]
+- ["MLflow", "Registra experimentos"]
+- ["MinIO", "Almacén de objetos"]
+- ["Centro de coste", "A quién se carga el gasto"]
+- ["Cuota", "Límite por proyecto"]
+- ["Inventario", "Qué hay y de quién es"]
+caza:
+  titulo: "Compose de la plataforma con tres errores"
+  lineas:
+  - ["services:"]
+  - ["  jupyter:"]
+  - ["    image: quay.io/jupyterhub/jupyterhub:5.2"]
+  - ["    ports: [\"8000:8000\"]"]
+  - ["    volumes: [\"cuadernos:/home\"]"]
+  - ["    mem_limit: 4g"]
+  - ["  mlflow:"]
+  - ["    image: ghcr.io/mlflow/mlflow:latest", "Sin versión fija, un día dejará de funcionar igual."]
+  - ["    depends_on: [minio]"]
+  - ["  minio:"]
+  - ["    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z"]
+  - ["    environment:"]
+  - ["      MINIO_ROOT_USER: minioadmin"]
+  - ["      MINIO_ROOT_PASSWORD: minioadmin", "Clave por defecto y en el fichero. Va en un .env fuera de Git o en un secreto."]
+  - ["    command: server /data"]
+  - ["    # sin volumen: los modelos se guardan en el contenedor", "Se perderían al recrearlo. Falta un volumen en /data."]
+  - ["volumes:"]
+  - ["  cuadernos:"]

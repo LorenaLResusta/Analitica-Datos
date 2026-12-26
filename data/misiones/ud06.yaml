@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué se diseña primero en un asistente?"
+  o: ["Qué necesita la gente y qué resolverá", "El nombre", "El color", "El logotipo"]
+  e: "Mira las preguntas reales del servicio de atención."
+  ref: "2-diseñar-el-flujo-de-conversación"
+- q: "«¿Hay bicis en Ayora?» ¿Qué es «Ayora»?"
+  o: ["Una entidad", "Una intención", "Una acción", "Un canal"]
+  e: "La intención es consultar disponibilidad."
+  ref: "3-intenciones-entidades-y-ranuras"
+- q: "El asistente no entiende. ¿Qué hace?"
+  o: ["Lo dice, ofrece opciones y pasa a una persona si insiste", "Inventa", "Repite sin parar", "Se calla"]
+  e: "Dos intentos fallidos son suficientes."
+  ref: "7-monitorización-y-derivación-a-una-persona"
+- q: "¿De dónde saca el número de bicis libres?"
+  o: ["De una consulta al sistema en ese momento", "Del entrenamiento", "De la memoria", "Del azar"]
+  e: "Eso lo hace una acción."
+  ref: "5-respuestas-conectadas-al-back-end"
+- q: "¿Qué frases usas para entrenar una intención?"
+  o: ["Variadas y reales, con erratas", "Una perfecta", "Copias de la misma", "En otro idioma"]
+  e: "La gente escribe «ay bicis en ayora??»."
+  ref: "4-el-motor-de-intenciones"
+- q: "¿Qué dice el asistente al empezar?"
+  o: ["Que es un asistente automático", "Que es Laura", "Nada", "Tu contraseña"]
+  e: "El Reglamento europeo exige avisarlo."
+  ref: "6-despliegue-canal-preproducción-e-identificación"
+- q: "¿Qué medida indica que funciona?"
+  o: ["Conversaciones resueltas sin repetir ni derivar", "Mensajes enviados", "Horas encendido", "Emojis"]
+  e: "Muchos mensajes pueden significar que no entiende."
+  ref: "7-monitorización-y-derivación-a-una-persona"
+parejas:
+- ["Intención", "Lo que quiere la persona"]
+- ["Entidad", "Dato concreto del mensaje"]
+- ["Ranura", "Dato que se recuerda"]
+- ["Historia", "Ejemplo de conversación"]
+- ["Umbral", "Confianza mínima para actuar"]
+- ["Derivación", "Pasar a una persona"]
+caza:
+  titulo: "Diseño de una conversación con tres errores"
+  lineas:
+  - ["Bot: Hola, soy el asistente automático de BiciTuria. ¿En qué te ayudo?"]
+  - ["Persona: me han cobrado de más"]
+  - ["Bot: Vaya. Dime la fecha del cobro y lo miro."]
+  - ["Persona: ayer"]
+  - ["Bot: Para comprobarlo escribe el número completo de tu tarjeta.", "Nunca se pide por chat. Basta el identificador del abono, con la sesión iniciada."]
+  - ["Persona: no quiero"]
+  - ["Bot: No te he entendido. Escribe el número completo de tu tarjeta.", "Repetir no ayuda. Se ofrece otra opción o una persona."]
+  - ["Persona: quiero hablar con alguien"]
+  - ["Bot: No es posible. ¿Quieres saber el tiempo?", "Tiene que haber siempre una salida hacia una persona, con el resumen de lo hablado."]

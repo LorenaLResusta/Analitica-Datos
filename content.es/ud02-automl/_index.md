@@ -13,5 +13,6 @@ Las herramientas de **AutoML** prueban muchos modelos e hiperparámetros por ti 
 |---|---|
 | [Teoría](/ud02-automl/ud02-teoria/) | AutoML, variable objetivo y subconjuntos, FLAML, presupuesto de tiempo y espacio de búsqueda, registro de experimentos, conclusiones preliminares, canalizaciones y despliegue (6 h) |
 | [Prácticas](/ud02-automl/ud02-practicas/) | Preparar datos, primer experimento, datos sin capacidad predictiva, configurar hiperparámetros, documentar, canalización desplegada y tarea del proyecto (9 h) |
+| [Juego](/ud02-automl/ud02-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 15 horas (6 h de teoría y 9 h de prácticas).

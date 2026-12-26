@@ -13,5 +13,6 @@ Cuántas bicis habrá mañana a las 8 en cada estación es una pregunta de **pro
 |---|---|
 | [Teoría](/ud03-series-temporales/ud03-teoria/) | Componentes de una serie, flujos (API, MQTT, WebSocket), remuestreo y huecos, partición temporal, modelos de referencia, ETS, ARIMA, MSTL, horizonte y periodos, validación cruzada, intervalos, despliegue y vigilancia (6 h) |
 | [Prácticas](/ud03-series-temporales/ud03-practicas/) | Capturar el flujo, preparar las series, modelos de referencia, comparar modelos, documentar, servicio de pronóstico y tarea del proyecto (10 h) |
+| [Juego](/ud03-series-temporales/ud03-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 16 horas (6 h de teoría y 10 h de prácticas).

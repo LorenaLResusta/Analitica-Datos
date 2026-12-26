@@ -1,0 +1,50 @@
+quiz:
+- q: "¿Qué no hace AutoML por ti?"
+  o: ["Entender el problema y comprobar los datos", "Probar algoritmos", "Ajustar hiperparámetros", "Comparar resultados"]
+  e: "Con malos datos encontrará el mejor mal modelo."
+  ref: "1-qué-es-automl"
+- q: "¿Qué limita `time_budget`?"
+  o: ["Los segundos que dura la búsqueda", "El dinero", "Las filas", "Las columnas"]
+  e: "Más tiempo suele mejorar poco a partir de cierto punto."
+  ref: "3-un-experimento-con-flaml"
+- q: "¿Cuál es un resultado sospechoso?"
+  o: ["Un acierto del 99,9 % a la primera", "Un 80 %", "Un 70 %", "Un modelo sencillo"]
+  e: "Busca una fuga de datos."
+  ref: "6-conclusiones-preliminares-calidad-y-capacidad-predictiva"
+- q: "¿Qué ventaja da registrar cada experimento?"
+  o: ["Poder repetirlo y compararlo", "Que vaya más rápido", "Que salga mejor", "Ninguna"]
+  e: "Parámetros, datos, métrica y versión del código."
+  ref: "5-registrar-los-experimentos-en-mlflow"
+- q: "Dos modelos empatan. ¿Cuál eliges?"
+  o: ["El más sencillo y rápido", "El más complejo", "El último", "Al azar"]
+  e: "Será más fácil de mantener y de explicar."
+  ref: "6-conclusiones-preliminares-calidad-y-capacidad-predictiva"
+- q: "¿Qué incluye la canalización que se despliega?"
+  o: ["Preparación, modelo y postproceso", "Solo el modelo", "Solo los datos", "El cuaderno"]
+  e: "Así los datos nuevos pasan por los mismos pasos."
+  ref: "8-la-canalización-y-el-despliegue"
+- q: "Un error de 2 bicis, ¿es bueno?"
+  o: ["Depende: en una estación de 10 plazas es mucho", "Siempre", "Nunca", "Solo en verano"]
+  e: "Una métrica sin contexto no dice nada."
+  ref: "7-asociar-los-resultados-a-su-contexto"
+parejas:
+- ["FLAML", "AutoML ligero"]
+- ["Hiperparámetro", "Se fija antes de entrenar"]
+- ["Run", "Una ejecución registrada"]
+- ["Artefacto", "Fichero de un experimento"]
+- ["Registro de modelos", "Versiones y estado"]
+- ["`estimator_list`", "Algoritmos que se prueban"]
+caza:
+  titulo: "Experimento de AutoML con tres errores"
+  lineas:
+  - ["automl = AutoML()"]
+  - ["datos = datos.sort_values(\"hora\")"]
+  - ["corte = int(len(datos) * 0.8)"]
+  - ["tr, te = datos[:corte], datos[corte:]"]
+  - ["entradas = [\"hora\", \"dia\", \"lluvia\", \"viajes_siguiente\"]", "viajes_siguiente es lo que se quiere predecir. No puede ser entrada."]
+  - ["automl.fit(tr[entradas], tr[\"viajes_siguiente\"],"]
+  - ["           task=\"classification\",", "Se predice un número: task=\"regression\"."]
+  - ["           time_budget=120, metric=\"mae\", seed=0)"]
+  - ["pred = automl.predict(te[entradas])"]
+  - ["print(\"MAE:\", mean_absolute_error(te[\"viajes_siguiente\"], pred))"]
+  - ["print(\"Es un buen modelo\")", "Falta compararlo con una línea base antes de afirmarlo."]

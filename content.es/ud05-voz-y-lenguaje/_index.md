@@ -13,5 +13,6 @@ Muchas incidencias llegan por **teléfono**. Preparas las grabaciones, las trans
 |---|---|
 | [Teoría](/ud05-voz-y-lenguaje/ud05-teoria/) | Audio digital, segmentar y normalizar, reconocimiento del habla, Whisper y sus parámetros, tasa de error, asuntos, agrupación, sentimiento, resumen, almacenamiento y trazabilidad (6 h) |
 | [Prácticas](/ud05-voz-y-lenguaje/ud05-practicas/) | Preparar grabaciones, transcribir, medir errores, asuntos y agrupación, sentimiento y resumen, guardar resultados y tarea del proyecto (9 h) |
+| [Juego](/ud05-voz-y-lenguaje/ud05-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 15 horas (6 h de teoría y 9 h de prácticas).

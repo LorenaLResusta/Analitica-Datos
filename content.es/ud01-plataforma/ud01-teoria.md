@@ -280,3 +280,6 @@ Junto al inventario se documentan **los pasos** seguidos (qué se ejecutó, con 
   answer: 1
   explain: "Las contraseñas nunca van en la documentación."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-plataforma/ud01-juego/): quiz, parejas y caza de errores.

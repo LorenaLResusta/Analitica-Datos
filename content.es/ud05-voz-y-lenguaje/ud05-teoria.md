@@ -268,3 +268,6 @@ Se guardan en **Parquet** en el cubo del proyecto (por ejemplo, una carpeta por 
   answer: 1
   explain: "Sin trazabilidad no se puede saber de dónde sale un resultado."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-voz-y-lenguaje/ud05-juego/): quiz, parejas y caza de errores.

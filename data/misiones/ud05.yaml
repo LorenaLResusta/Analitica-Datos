@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué es la frecuencia de muestreo?"
+  o: ["Cuántas veces por segundo se mide el sonido", "El volumen", "La duración", "El idioma"]
+  e: "16.000 Hz es lo habitual para voz."
+  ref: "1-audio-digital"
+- q: "¿Qué hace Whisper?"
+  o: ["Pasa voz a texto", "Baja el volumen", "Genera música", "Cifra llamadas"]
+  e: "Se puede ejecutar en local, sin enviar el audio fuera."
+  ref: "3-transcripción-automática"
+- q: "¿Qué cuenta el WER?"
+  o: ["Palabras cambiadas, añadidas u omitidas", "Segundos", "Personas", "Megas"]
+  e: "Se compara con una transcripción hecha por una persona."
+  ref: "4-calidad-de-la-transcripción"
+- q: "¿Qué se hace antes de grabar una llamada?"
+  o: ["Informar a la persona y tener una base legal", "Nada", "Subir el volumen", "Cortar"]
+  e: "La voz es un dato personal."
+  ref: "2-preparar-las-grabaciones"
+- q: "Quieres saber de qué se queja la gente sin leer 5.000 llamadas. ¿Qué usas?"
+  o: ["Modelado de temas", "Un cronómetro", "Un filtro de audio", "Una impresora"]
+  e: "Agrupa los textos por palabras que aparecen juntas."
+  ref: "5-asuntos-y-agrupación"
+- q: "¿Quién pone nombre a cada tema?"
+  o: ["Una persona, mirando palabras y ejemplos", "El modelo, siempre bien", "El cliente", "Nadie"]
+  e: "El modelo solo agrupa."
+  ref: "5-asuntos-y-agrupación"
+- q: "¿Qué guardas junto a la transcripción?"
+  o: ["Fecha, duración, modelo y confianza", "El DNI", "El audio en público", "Nada"]
+  e: "Y un plazo para borrarla."
+  ref: "7-almacenar-los-resultados"
+parejas:
+- ["WAV", "Audio sin comprimir"]
+- ["Mono", "Un solo canal"]
+- ["VAD", "Detecta dónde hay voz"]
+- ["Diarización", "Quién habla en cada momento"]
+- ["LDA", "Modelo clásico de temas"]
+- ["ffmpeg", "Convierte audio y vídeo"]
+caza:
+  titulo: "Proceso de llamadas con tres errores"
+  lineas:
+  - ["ffmpeg -i llamada.mp3 -ac 1 -ar 16000 llamada.wav"]
+  - ["modelo = WhisperModel(\"small\", compute_type=\"int8\")"]
+  - ["segmentos, info = modelo.transcribe(\"llamada.wav\", language=\"en\")", "La llamada está en español: language=\"es\", o detección automática."]
+  - ["texto = \" \".join(s.text for s in segmentos)"]
+  - ["guarda(id_llamada, texto, info.duration)"]
+  - ["publica(\"https://web.example/audios/llamada.wav\")", "La voz identifica a la persona. No se publica."]
+  - ["# calidad: se ve bien", "Se mide el WER con unas cuantas transcripciones hechas a mano."]
+  - ["temas = agrupa(textos, k=8)"]
