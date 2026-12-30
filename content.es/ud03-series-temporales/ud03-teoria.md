@@ -39,6 +39,8 @@ Una **{{< g "serie_temporal" "serie temporal" >}}** es una secuencia de valores 
 
 Las series de BiciTuria tienen **varias estacionalidades a la vez** (diaria y semanal), lo que condiciona los modelos que se pueden usar. En el formato de StatsForecast, la herramienta de esta unidad, una serie es una tabla larga con tres columnas: `unique_id` (la estación), `ds` (la marca de tiempo) e `y` (el valor).
 
+{{< ilustra id="ud03-componentes" alt="Una serie de demanda y sus partes. Arriba, la serie. Debajo, la tendencia, que sube despacio; la estacionalidad, que se repite cada semana; y lo que queda, el ruido." pie="Serie = tendencia + lo que se repite + ruido." >}}
+
 {{< practicas "3.1" >}}
 
 ## 2. Extraer series de un flujo de datos
@@ -78,6 +80,8 @@ Antes de modelizar:
 - **Huecos y errores**: un sensor caído no es «0 bicis»; se marca como nulo y se decide si se interpola o se excluye ese tramo.
 - **Cambios de hora**: en España hay un día de 23 horas y otro de 25. Lo más sencillo es trabajar en **UTC** y convertir solo al mostrar.
 - **División temporal**: entrenamiento con el pasado, validación con el periodo siguiente y prueba con el más reciente. Nunca al azar.
+
+{{< ilustra id="ud03-cortar" alt="Para dividir una serie se corta por una fecha: antes para entrenar y después para probar. Si se reparten los días al azar, el modelo entrena con días del futuro y el resultado engaña." pie="El futuro nunca puede estar en el entrenamiento." >}}
 
 ```python
 serie = pd.read_parquet("datos/serie_viajes.parquet")

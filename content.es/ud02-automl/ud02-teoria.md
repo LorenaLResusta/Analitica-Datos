@@ -31,6 +31,8 @@ El **{{< g "automl" "AutoML" >}}** automatiza la parte más repetitiva del apren
 
 Lo que AutoML **sí** hace por ti: probar decenas o cientos de configuraciones, compararlas con una métrica en datos de validación y devolver la mejor. Lo que **no** hace: entender el problema, detectar que una variable hace trampa, decidir si un error del 20 % es aceptable para el negocio ni comprobar que los datos son de fiar. Por eso el RA habla de **conclusiones preliminares**: AutoML da una primera respuesta rápida que luego hay que interpretar.
 
+{{< ilustra id="ud02-automl" alt="AutoML prueba muchos modelos con distintos ajustes, mide cada uno y se queda con el mejor. La persona sigue decidiendo qué datos usa, qué métrica cuenta y si el resultado tiene sentido." pie="La máquina prueba; la persona decide qué se busca y si vale." >}}
+
 ## 2. Preparar los datos
 
 El primer paso es decidir qué papel tiene cada columna:

@@ -41,6 +41,8 @@ Una grabación digital es una secuencia de **muestras**: el valor de la presión
 ffmpeg -i llamada.m4a -ar 16000 -ac 1 -af loudnorm llamada.wav
 ```
 
+{{< ilustra id="ud05-muestreo" alt="La onda del sonido se mide muchas veces por segundo. Cada punto es una medida; con 16 mil por segundo basta para la voz. El audio digital es la lista de esas medidas." pie="Cada punto es una medida: el audio es esa lista de números." >}}
+
 {{< practicas "5.1" >}}
 
 ## 2. Preparar las grabaciones
@@ -158,6 +160,8 @@ pasos:
     resaltar: [s]
     cambiar: {m: "Resultados explotables y trazables"}
 {{< /animacion >}}
+
+{{< ilustra id="ud05-wer" alt="Frase dicha: la estación del puerto está llena. Transcrita: la estación del huerto está. Una palabra cambiada y una que falta son dos errores de seis palabras: 33 por ciento." pie="2 errores entre 6 palabras: 33 %." >}}
 
 {{< practicas "5.4" >}}
 
