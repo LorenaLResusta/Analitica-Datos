@@ -149,6 +149,8 @@ forms:
 
 Las ranuras `identificado` (si el abono es válido) y `derivada` (si se pasó a una persona, y por qué) las rellenan las acciones: son las **variables** que sirven para identificar y para monitorizar.
 
+{{< ilustra id="ud06-ranuras" alt="La frase hay bicis en el Puerto a las ocho se divide: la intención es consultar bicis; las ranuras son la estación, Puerto, y la hora, 8:00." pie="Intención: qué quiere. Ranuras: los datos que hacen falta." >}}
+
 {{< practicas "6.3" >}}
 
 ## 4. El motor de intenciones
@@ -263,6 +265,8 @@ Cada mensaje, intención, acción y ranura se guarda en el **almacén de convers
 - Cómo terminó cada conversación (consulta, incidencia, derivada, sin cierre).
 - **Tasa de derivación** a persona.
 - Mensajes dudosos (por debajo del umbral), que son la lista de ejemplos que hay que añadir.
+
+{{< ilustra id="ud06-derivar" alt="El asistente contesta si está seguro. Si duda, pregunta otra vez. Si falla dos veces o la persona lo pide, pasa la conversación a alguien del equipo, con lo que ya se ha hablado." pie="Pasar a una persona a tiempo es parte de un buen asistente." >}}
 
 ```bash
 python monitorizar.py conversaciones/produccion.db      # → informes/monitorizacion.md

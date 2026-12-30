@@ -142,6 +142,8 @@ for obj in s3.list_objects_v2(Bucket="bicituria-demanda").get("Contents", []):
 
 Cuando un proyecto supera su cuota, Garage **rechaza** las nuevas escrituras con un error `AccessDenied: Bucket size quota is reached`. Es la misma idea que los límites de almacenamiento de una plataforma en línea, donde además conviene programar **reglas de ciclo de vida** que borran o archivan los datos antiguos.
 
+{{< ilustra id="ud01-cuota" alt="Un proyecto con una cuota de 20 gigas. Los datos ocupan 9, los modelos 6 y los registros 2. Quedan 3; cuando se llena, el siguiente experimento falla." pie="La cuota es del proyecto entero: también cuentan los modelos y los registros." >}}
+
 {{< practicas "1.4" >}}
 
 ## 5. Capacidad de computación

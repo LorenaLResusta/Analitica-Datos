@@ -37,6 +37,8 @@ Una imagen en color de 320 × 160 píxeles es un array de forma **(alto, ancho, 
 | **Orden de los ejes** | Pillow y NumPy: (alto, ancho, canal); PyTorch: (canal, alto, ancho) | `transpose(0, 3, 1, 2)` o `permute` al pasar de uno a otro. |
 | **Escala** | 0-255 en el fichero; 0-1 (o normalizada) en la red | Dividir entre 255 y, con modelos preentrenados, restar la media y dividir por la desviación de su entrenamiento. |
 
+{{< ilustra id="ud04-pixeles" alt="Una imagen es una tabla de números. A la izquierda, un cuadrado de 5 por 5 píxeles con la diagonal encendida; a la derecha, los mismos valores: 255 es encendido y 0, apagado." pie="Lo que ves a la izquierda es, para el ordenador, lo de la derecha." >}}
+
 {{< practicas "4.1" >}}
 
 ## 2. Preparar el conjunto de imágenes
@@ -166,6 +168,8 @@ def entrenar(red, lote=32, pasadas=8, lr=1e-3):
 
 Con las imágenes sintéticas, una red así acierta en torno al 99 % de los anclajes de validación tras unos segundos de CPU con núcleos de 3 × 3, y algo menos con núcleos de 5 × 5, que casi triplican los parámetros. Pero la **matriz de confusión** de la prueba enseña lo que la exactitud esconde: varios anclajes **averiados** se clasifican como libres. Es la clase minoritaria y la más importante para el taller.
 
+{{< ilustra id="ud05-cnn" alt="Red convolucional: de la foto, los primeros filtros sacan bordes, los siguientes formas como círculos, los siguientes partes como ruedas, y al final se decide que es una bici." pie="De los bordes a las formas y de las formas al objeto." >}}
+
 {{< practicas "4.4" >}}
 
 ## 5. Aumento de datos y transferencia
@@ -198,6 +202,8 @@ preparar = pesos.transforms()                              # el mismo preprocesa
 ```
 
 La **{{< g "deteccion" "detección de objetos" >}}** va un paso más allá: en lugar de clasificar un recorte ya hecho, localiza los objetos en la imagen completa con un rectángulo y una clase. Modelos como Faster R-CNN (en torchvision, preentrenado con COCO, que incluye la clase *bicycle*) o la familia YOLO hacen esta tarea; en BiciTuria permitirían contar bicis aunque la cámara se mueva y los anclajes no estén en su sitio. Las plataformas en línea ofrecen estos modelos como servicios listos (Rekognition, Azure AI Vision, Vision AI) y permiten reentrenarlos con imágenes propias (Rekognition Custom Labels, Azure Custom Vision, Vertex AI AutoML Vision).
+
+{{< ilustra id="ud05-ajuste-fino" alt="Ajuste fino. Las primeras capas de la red ya entrenada se congelan, porque reconocen bordes y formas que sirven para todo. Solo se cambia y se entrena la última parte con las fotos propias." pie="Se aprovecha lo aprendido y solo se entrena el final." >}}
 
 {{< practicas "4.5" >}}
 
